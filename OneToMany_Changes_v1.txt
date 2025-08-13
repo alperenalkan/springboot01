@@ -1,0 +1,112 @@
+# Version 1.0 - OneToMany İlişkili Proje Değişiklikleri
+
+## Yapılan Değişiklikler
+
+### 1. **Package Yapısı Yeniden Düzenlendi**
+- Ana package: `com.type` → `com.type.springboot`
+- Daha profesyonel ve standart Spring Boot package yapısı
+- Katmanlı mimari: entity, repository, service, controller, config, component
+
+### 2. **School Entity'si Eklendi**
+- `School.java` dosyası oluşturuldu
+- School ile Student arasında OneToMany ilişkisi kuruldu
+- Detaylı Javadoc açıklamaları eklendi
+
+### 3. **Student Entity'si Güncellendi**
+- Student entity'sine `School` alanı eklendi (ManyToOne ilişki)
+- Getter ve setter metodları eklendi
+- Detaylı Javadoc açıklamaları eklendi
+
+### 4. **Repository Katmanı**
+- `SchoolRepository.java` oluşturuldu
+- `StudentRepository.java`ya `findBySchoolId` metodu eklendi
+- Spring Data JPA açıklamaları eklendi
+
+### 5. **Service Katmanı**
+- `SchoolService.java` oluşturuldu
+- StudentService ve SchoolService ile temel CRUD işlemleri sağlandı
+- Dependency injection açıklamaları eklendi
+
+### 6. **Runner Güncellendi**
+- `StudentRunner.java`da örnek okullar ve öğrenciler oluşturuldu
+- Öğrenciler okullarla ilişkilendirildi
+- Okul ve öğrenci bilgileri konsola yazdırıldı
+- Detaylı işlem adımları ve açıklamalar eklendi
+
+### 7. **Controller Katmanı**
+- `StudentController.java` güncellendi: Okula göre öğrenci listeleme ve güncelleme desteği eklendi
+- `SchoolController.java` oluşturuldu: Okul ekleme, listeleme ve tekil okul getirme endpointleri eklendi
+- HTTP metodları ve endpoint açıklamaları eklendi
+
+### 8. **Thread Yönetimi Eklendi**
+- `AsyncConfig.java`: Thread pool konfigürasyonu
+- `AsyncService.java`: Asenkron işlemler için servis
+- `AsyncController.java`: Asenkron işlemleri test etmek için controller
+- Detaylı thread kullanımı açıklamaları eklendi
+
+### 9. **Kod Dokümantasyonu**
+- Tüm sınıflara detaylı Javadoc açıklamaları eklendi
+- @param, @return, @throws anotasyonları kullanıldı
+- Kod okunabilirliği artırıldı
+- IDE tooltip'lerinde görünen açıklamalar eklendi
+
+### 10. **Yeni Package Yapısı**
+```
+src/main/java/com/type/springboot/
+├── TypeApplication.java          # Ana uygulama sınıfı
+├── entity/                       # Veritabanı entity'leri
+│   ├── Student.java
+│   └── School.java
+├── repository/                   # Veri erişim katmanı
+│   ├── StudentRepository.java
+│   └── SchoolRepository.java
+├── service/                      # İş mantığı katmanı
+│   ├── StudentService.java
+│   ├── SchoolService.java
+│   └── AsyncService.java
+├── controller/                   # REST API katmanı
+│   ├── StudentController.java
+│   ├── SchoolController.java
+│   └── AsyncController.java
+├── config/                       # Konfigürasyon sınıfları
+│   └── AsyncConfig.java
+└── component/                    # Spring bileşenleri
+    └── StudentRunner.java
+```
+
+## Teknik Özellikler
+
+### **OneToMany İlişki:**
+- School (1) ↔ Student (N)
+- @OneToMany ve @ManyToOne anotasyonları
+- Foreign key ilişkisi
+
+### **REST API Endpoint'leri:**
+- GET /api/students - Tüm öğrenciler
+- GET /api/students/{id} - ID'ye göre öğrenci
+- GET /api/students/school/{schoolId} - Okula göre öğrenciler
+- POST /api/students - Yeni öğrenci ekleme
+- PUT /api/students/{id} - Öğrenci güncelleme
+- DELETE /api/students/{id} - Öğrenci silme
+- GET /api/schools - Tüm okullar
+- GET /api/schools/{id} - ID'ye göre okul
+- POST /api/schools - Yeni okul ekleme
+
+### **Asenkron İşlemler:**
+- Thread pool konfigürasyonu
+- @Async anotasyonu ile asenkron metodlar
+- CompletableFuture kullanımı
+- GET /api/async/process/{studentName} - Asenkron işlem testi
+- GET /api/async/process-multiple - Çoklu asenkron işlem testi
+
+### **Veritabanı:**
+- H2 in-memory database
+- JPA/Hibernate ile ORM
+- Otomatik tablo oluşturma
+- H2 Console: http://localhost:8080/h2-console
+
+---
+
+Bu dosya, Version 1.0 için yapılan ana değişiklikleri özetler.
+Proje artık profesyonel Spring Boot standartlarına uygun, OneToMany ilişkili,
+asenkron işlem destekli ve detaylı dokümantasyona sahip bir yapıya sahiptir.
